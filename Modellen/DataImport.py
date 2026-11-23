@@ -15,9 +15,9 @@ class RealVsAIDataset(Dataset):
     def __len__(self):
         return len(self.annotations)
 
-    def __getitem__(self, index):
-        filename = self.annotations.iloc[index, 1]
-        label = int(self.annotations.iloc[index, 2])
+    def __getitem__(self, index, image_only = False):
+        filename = self.annotations["filename"].iloc[index]
+        label = int(self.annotations["label"].iloc[index])
 
         # 1 = real, 0 = AI
         subfolder = "real" if label == 1 else "ai_images"
@@ -29,7 +29,10 @@ class RealVsAIDataset(Dataset):
         if self.transform:
             image = self.transform(image)
 
-        return image, y_label
+        if image_only:
+            return image
+        else:
+            return image, y_label
 
 def data_loaded_test(train_set, test_set, show_picture=False, get_data=True):
     image, label = train_set[0]

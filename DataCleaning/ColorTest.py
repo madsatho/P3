@@ -10,8 +10,8 @@ import numpy as np
 
 # ---------------- SETTINGS ----------------
 
-CSV_FILE = "data/train_labels.csv"
-ROOT_DIR = "data/my_real_vs_ai_dataset/my_real_vs_ai_dataset"
+CSV_FILE = "../data/train_labels.csv"
+ROOT_DIR = "../data/my_real_vs_ai_dataset/my_real_vs_ai_dataset"
 
 SAMPLES_PER_CLASS = 7000
 SEED = 0
