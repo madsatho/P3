@@ -67,7 +67,12 @@ def train_n_test(train_dataloader, test_dataloader, model, loss_fn, acc_fn, opti
         train_time_end = timer()
         print(f"Time taken: {train_time_end - train_time_start:.3f} seconds")
 
-
+    save = input('should the model weights be saved? (y/n): ').lower()
+    if save == 'y':
+        torch.save(model.state_dict(), "my_cnn.pth")
+        print("model saved")
+    else:
+        print("model forgotten")
 
 #Denne er næsten en exact kop af test-loopet i train_n_test (men brug val settet her)
 def eval_model(model: torch.nn.Module,

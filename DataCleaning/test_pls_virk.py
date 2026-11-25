@@ -15,7 +15,7 @@ weights = MobileNet_V2_Weights.DEFAULT
 
 if __name__ == "__main__":
     # ---------- Step 1: one embedding per image ----------
-    dataset = RealVsAIDataset("data/real_labels.csv", "data/my_real_vs_ai_dataset/my_real_vs_ai_dataset", transform=weights.transforms())
+    dataset = RealVsAIDataset("../data/real_labels.csv", "../data/my_real_vs_ai_dataset/my_real_vs_ai_dataset", transform=weights.transforms())
     loader = DataLoader(dataset, batch_size=128, shuffle=False, num_workers=4)
 
     model = models.mobilenet_v2(weights=weights)
