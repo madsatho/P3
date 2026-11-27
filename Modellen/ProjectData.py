@@ -14,7 +14,7 @@ from TrainTest import train_n_test
 # Setup device-agnostic code
 device = "cuda" if torch.cuda.is_available() else "cpu"
 root = os.path.join("..","data/my_real_vs_ai_dataset/my_real_vs_ai_dataset")
-epochs = 6
+epochs = 7
 BATCH_SIZE = 128
 
 transform = transforms.Compose([
@@ -40,7 +40,6 @@ def main():
     #data_loaded_test(train_set, test_set)
     network_input=image_dimensions(train_set, True)
 
-
     #Vi bruger nu dataloader der deler de storer "lister" op i små bidder (batches) så de er nemere at arbejde med!
     # Turn datasets into iterables (batches)
     train_dataloader = DataLoader(train_set, batch_size=BATCH_SIZE, shuffle=True, num_workers=4, pin_memory=True, persistent_workers=True)
@@ -61,7 +60,7 @@ def main():
     optimizer = torch.optim.Adam(params=model.parameters(), lr=1e-3) #Adam er mere tilgivende end SGD, men StatQuest har et tutorial på at finde learning rate hvis nødvendigt.
 
 
-    train_n_test(train_dataloader, test_dataloader, model, loss_fn, acc_fn, optimizer, device, epochs)
+    train_n_test(train_dataloader, test_dataloader, model, loss_fn, acc_fn, optimizer, device, epochs, save=True)
 
 
 if __name__ == "__main__":
