@@ -3,12 +3,13 @@ from Modellen.DataImport import RealVsAIDataset, image_dimensions
 from torchvision import transforms
 from PIL import Image
 import torch
+from torch import sigmoid
 import random
 
 
-from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
-from pytorch_grad_cam import GradCAM
-from pytorch_grad_cam.utils.image import show_cam_on_image
+from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget, BinaryClassifierOutputTarget
+from pytorch_grad_cam import GradCAM #Har egentlig kun 1 vigtig method som er get_cam_weights der returnere gradienterne (gennemsnitligt)
+from pytorch_grad_cam.utils.image import show_cam_on_image #Bruger nogle cv2 functions til at overlay billede og heatmap
 
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -35,8 +36,9 @@ print(model)
 
 
 outputs = model(image)
-predicted_class = outputs.argmax(dim=1).item()
-targets = [ClassifierOutputTarget(predicted_class)]
+predicted_class = int(outputs.sigmoid().item() > 0.5)
+targets = [BinaryClassifierOutputTarget(predicted_class)]
+
 
 cam = GradCAM(model=model, target_layers=[model.layer_stack[3][5]])
 heatmap = cam(input_tensor=image, targets=targets)[0]
@@ -44,4 +46,7 @@ heatmap = cam(input_tensor=image, targets=targets)[0]
 rgb_float = image.squeeze(0).permute(1, 2, 0).cpu().numpy()
 overlay = show_cam_on_image(rgb_float, heatmap, use_rgb=True)
 
+target = BinaryClassifierOutputTarget(predicted_class)
+score = target(outputs).item()
+print(score)
 Image.fromarray(overlay).save("gradcam.png")
