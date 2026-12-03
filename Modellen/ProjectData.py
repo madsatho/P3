@@ -20,7 +20,7 @@ BATCH_SIZE = 128
 transform = transforms.Compose([
     #transforms.Resize((256, 256)), <--- Ikke nødvendig
     transforms.ToTensor(),
-    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]) #<-- Taget fra lign image model
+    transforms.Normalize(mean=[0.5103, 0.4205, 0.3812], std=[0.2764, 0.2515, 0.2533])
 ])
 
 def main():

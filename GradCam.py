@@ -48,5 +48,6 @@ overlay = show_cam_on_image(rgb_float, heatmap, use_rgb=True)
 
 target = BinaryClassifierOutputTarget(predicted_class)
 score = target(outputs).item()
+
 print(score)
 Image.fromarray(overlay).save("gradcam.png")
