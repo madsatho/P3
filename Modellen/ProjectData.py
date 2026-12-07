@@ -5,9 +5,8 @@ from torch import nn #<--- Fordi jeg ik vil skrive torch.nn.Module hver gang
 import torchmetrics
 from torch.utils.data import DataLoader
 from torchvision import transforms
-
 from Modellen.DataImport import RealVsAIDataset, image_dimensions
-from Modellen.Models import GraveXModelV3
+from Modellen.Models import GraveXModelV4_BN
 from TrainTest import train_n_test
 
 
@@ -50,14 +49,14 @@ def main():
     print(f"Length of test dataloader: {len(test_dataloader)} batches of {BATCH_SIZE}") #<--- 12.5% af data btw :(
 
 
-    model = GraveXModelV3(input_shape=network_input, hidden_units=16, output_shape=1)
+    model = GraveXModelV4_BN(input_shape=network_input, hidden_units=16, output_shape=1)
     model.to(device) # Sætter modellen på min GPU
 
 
     # Setup loss function and optimizer
     loss_fn = nn.BCEWithLogitsLoss() # BCE står for binary cross entropy (Claude was here...{to fix bug})
     acc_fn = torchmetrics.Accuracy(task='binary').to(device) #<-- Denne er ik med i tutorial men burde virke :)
-    optimizer = torch.optim.Adam(params=model.parameters(), lr=1e-3) #Adam er mere tilgivende end SGD, men StatQuest har et tutorial på at finde learning rate hvis nødvendigt.
+    optimizer = torch.optim.Adam(params=model.parameters(), lr=1e-3, weight_decay=0.0) #Adam er mere tilgivende end SGD, men StatQuest har et tutorial på at finde learning rate hvis nødvendigt.
 
 
     train_n_test(train_dataloader, test_dataloader, model, loss_fn, acc_fn, optimizer, device, epochs, save=True)
