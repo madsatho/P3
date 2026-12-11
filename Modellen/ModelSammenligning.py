@@ -62,8 +62,8 @@ def check_images(dataset, name, n=50):
     idx = set(range(min(n, len(ann))))
     idx |= set(random.Random(0).sample(range(len(ann)), min(n, len(ann))))
     for i in idx:
-        filename = ann.iloc[i, 1]
-        label = int(ann.iloc[i, 2])
+        filename = ann["filename"].iloc[i]
+        label = int(ann["label"].iloc[i])
         sub = "real" if label == 1 else "ai_images"
         path = os.path.join(dataset.root_dir, sub, filename)
         if not os.path.exists(path):
